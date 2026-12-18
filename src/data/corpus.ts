@@ -23,7 +23,7 @@ export const corpus: Doc[] = [
     id: "role-wiline",
     title: "NLP Engineer at WiLine Networks",
     tag: "Experience",
-    text: "Since May 2025 Rafael is an NLP Engineer at WiLine Networks (Princeton, US · remote). He builds production chatbots and scalable RAG pipelines on LangChain, FAISS, and LLMs, wiring custom retrievers and APIs into high-availability services (FastAPI). He designed a multi-signal framework to detect RAG hallucinations, and automated multilingual documentation pipelines on GitLab with webhooks, DeepL, and LLMs.",
+    text: "From May 2025 to December 2026 Rafael was an NLP Engineer at WiLine Networks (Princeton, US · remote). He builds production chatbots and scalable RAG pipelines on LangChain, FAISS, and LLMs, wiring custom retrievers and APIs into high-availability services (FastAPI). He designed a multi-signal framework to detect RAG hallucinations, and automated multilingual documentation pipelines on GitLab with webhooks, DeepL, and LLMs.",
   },
   {
     id: "rag-chatbots",
@@ -55,7 +55,7 @@ export const corpus: Doc[] = [
     id: "role-intento",
     title: "Linguist Analyst at Intento",
     tag: "Experience",
-    text: "From May to September 2024 Rafael was a Linguist Analyst at Intento, Inc. (San Francisco, remote). He ran multilingual machine-translation and AI evaluations across generative tasks such as summarization and speech recognition, built and automated evaluation pipelines in Python (spaCy, pandas, sacreBLEU), and delivered benchmarking reports and improvement proposals adopted by client-facing teams.",
+    text: "From October 2023 to January 2024 Rafael was a Linguist Analyst at Intento, Inc. (San Francisco, remote). He ran multilingual machine-translation and AI evaluations across generative tasks such as summarization and speech recognition, built and automated evaluation pipelines in Python (spaCy, pandas, sacreBLEU), and delivered benchmarking reports and improvement proposals adopted by client-facing teams.",
   },
   {
     id: "phd",

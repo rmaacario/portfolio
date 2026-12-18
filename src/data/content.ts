@@ -287,7 +287,7 @@ export const experience: Experience[] = [
     role: "NLP Engineer",
     company: "WiLine Networks",
     location: "Princeton, US · Remote",
-    period: "May 2025 — Present",
+    period: "May 2025 — Dec 2026",
     points: [
       "Built production chatbots and scalable RAG pipelines on LangChain, FAISS, and LLMs — with custom retrievers and APIs into high-availability services.",
       "Designed a multi-signal framework to detect RAG hallucinations (NLI, semantic similarity, faithfulness scoring), published as a WiLine technical white paper.",
@@ -311,7 +311,7 @@ export const experience: Experience[] = [
     role: "Linguist Analyst",
     company: "Intento, Inc.",
     location: "San Francisco, US · Remote",
-    period: "May 2024 — Sep 2024",
+    period: "Oct 2023 — Jan 2024",
     points: [
       "Ran multilingual machine-translation and AI evaluations across generative tasks — summarization, speech recognition, and more.",
       "Built and automated evaluation pipelines, scripting repetitive QA steps in Python.",
