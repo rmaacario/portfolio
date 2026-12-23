@@ -70,7 +70,8 @@ export type Cover =
   | { type: "collage"; srcs: string[]; alt: string }
   | { type: "logo"; src: string; alt: string }
   | { type: "chats"; items: { src: string; alt: string }[] }
-  | { type: "motif"; motif: "corpus" | "finetune" | "mteval" | "rag" | "bert" | "agents" | "check" | "report" | "loop" };
+  | { type: "results"; title: string; rows: { label: string; value: number }[] }
+  | { type: "motif"; motif: "corpus" | "finetune" | "mteval" | "rag" | "bert" | "agents" | "report" | "loop" };
 
 export type Project = {
   title: string;
@@ -119,7 +120,15 @@ export const projects: Project[] = [
       "Sending every answer to an LLM judge would mean paying for every conversation. This service compares each sentence with its source using small self-hosted models, and only suspicious answers go to an LLM. It also summarizes phone calls and checks the summaries.",
     metric: "F1 from 0.857 to 0.933 on 13 test cases",
     tags: ["FastAPI", "NLI", "RabbitMQ", "Kubernetes", "PyTorch"],
-    cover: { type: "motif", motif: "check" },
+    cover: {
+      type: "results",
+      title: "F1 score on 13 test cases",
+      rows: [
+        { label: "Sentence similarity", value: 0.8 },
+        { label: "NLI model", value: 0.857 },
+        { label: "Both together", value: 0.933 },
+      ],
+    },
     links: [
       {
         label: "Read the white paper",
