@@ -1,0 +1,101 @@
+[
+ {
+  "q": "Which chatbots has he built?",
+  "ids": [
+   "agents"
+  ],
+  "link": "https://connect.wiline.com/"
+ },
+ {
+  "q": "what pages has he built?",
+  "ids": [
+   "docs",
+   "agents"
+  ],
+  "link": "https://sd-wan.wiline.com/"
+ },
+ {
+  "q": "Me manda o link dos chatbots",
+  "ids": [
+   "agents"
+  ],
+  "link": "https://www.wiline.com"
+ },
+ {
+  "q": "Where can I see his code?",
+  "ids": [
+   "public-code"
+  ],
+  "link": "https://github.com/rmaacario/seo-report"
+ },
+ {
+  "q": "Quais projetos dele têm código público?",
+  "ids": [
+   "public-code"
+  ],
+  "link": "https://github.com/rmaacario/parser-repair-loop"
+ },
+ {
+  "q": "¿Dónde puedo leer sus artículos científicos?",
+  "ids": [
+   "publications"
+  ],
+  "link": "https://aclanthology.org/2026.latell-1.6/"
+ },
+ {
+  "q": "Did he write anything about WhatsApp bots?",
+  "ids": [
+   "whatsapp-ai-assistant-evolution-api"
+  ],
+  "link": "https://wec.wiline.com/docs/tutorials/whatsapp-ai-assistant-evolution-api/"
+ },
+ {
+  "q": "Has he written about running Docker without root?",
+  "ids": [
+   "rootless-docker-agent-host"
+  ],
+  "link": "https://wec.wiline.com/docs/tutorials/rootless-docker-agent-host/"
+ },
+ {
+  "q": "Ele escreveu sobre GPT-5.6?",
+  "ids": [
+   "gpt-5-6-token-economics"
+  ],
+  "link": "https://wec.wiline.com/docs/news/gpt-5-6-token-economics/"
+ },
+ {
+  "q": "tutorial about logging in with SSO",
+  "ids": [
+   "sso-langfuse-authentik-oidc"
+  ],
+  "link": "https://wec.wiline.com/docs/tutorials/sso-langfuse-authentik-oidc/"
+ },
+ {
+  "q": "Which documentation sites did he make?",
+  "ids": [
+   "docs"
+  ],
+  "link": "https://2gether-docs.wiline.com/"
+ },
+ {
+  "q": "Tem algum exemplo do relatório de SEO para ver?",
+  "ids": [
+   "seo-tool"
+  ],
+  "link": "https://github.com/rmaacario/seo-report"
+ },
+ {
+  "q": "Can I read his master's thesis?",
+  "ids": [
+   "thesis"
+  ],
+  "link": "https://teses.usp.br/teses/disponiveis/8/8139/tde-10122024-105745/en.html"
+ },
+ {
+  "q": "Do you have his LinkedIn?",
+  "ids": [
+   "hire"
+  ],
+  "link": "https://www.linkedin.com/in/rafaelmacariofernandes/"
+ }
+]

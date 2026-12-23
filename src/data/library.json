@@ -1,0 +1,314 @@
+[
+  {
+    "kind": "tutorial",
+    "slug": "add-telegram-channel-openclaw",
+    "title": "Add a Telegram channel to OpenClaw",
+    "text": "Talk to your self-hosted OpenClaw agent from your phone. Create a Telegram bot, connect it, clear the pairing gate, and chat, captured from a real run."
+  },
+  {
+    "kind": "tutorial",
+    "slug": "add-whatsapp-channel-openclaw",
+    "title": "Add a WhatsApp channel to OpenClaw",
+    "text": "Put your self-hosted agent on WhatsApp. Add the channel, trust the plugin, scan a QR, and understand why a companion link makes the agent act as your account. Every command and error from a real run."
+  },
+  {
+    "kind": "tutorial",
+    "slug": "agent-egress-firewall-docker",
+    "title": "Firewall an agent container so it can reach one API and nothing else",
+    "text": "Every part of this series so far has controlled what an agent may call. None of it controls where an agent may go. OWASP's mitigations for Excessive Agency are three rules about tools and say nothing about the network."
+  },
+  {
+    "kind": "tutorial",
+    "slug": "authentik-groups-gateway-access-control",
+    "title": "The binding that wasn't there: group access control, and what SSO doesn't protect",
+    "text": "Part 3 shipped SSO with empty bindings. Closing that gap on the LiteLLM gateway turned up something worse: authentik's wizard let us configure the bindings, showed them in its own table, and saved none of them, no error, no warning."
+  },
+  {
+    "kind": "tutorial",
+    "slug": "component-tracing-agent-tool-calls-wiline",
+    "title": "Component-level tracing: debugging agent tool calls",
+    "text": "Your agent's thinking and its actions are two different layers. Build a tool-calling agent on WEC Inference, trace it with Langfuse, then debug two real failures from the trace, including the confident, wrong answer that never throws a stack trace."
+  },
+  {
+    "kind": "tutorial",
+    "slug": "deepeval-regression-testing-wiline-inference",
+    "title": "Regression-test your RAG service with DeepEval, and settle a model debate with data",
+    "text": "Wrap the RAG assistant from part 5 in a containerized DeepEval suite judged by gemma4 on the WEC Inference API, no OpenAI key anywhere. Then use it to answer a real question: should we swap our generation model? Same quality, 5.5× the tokens: the eval says no. Every command, number, and error is real."
+  },
+  {
+    "kind": "tutorial",
+    "slug": "deploy-llm-gateway-wec-instance",
+    "title": "One endpoint, many models: deploy an LLM gateway on a WEC Instance",
+    "text": "Every app on a box holding the same API key is a problem waiting to happen. A gateway fixes that, one endpoint, scoped keys per app, per-key budgets, and a log of who spent what. Deployed for real on a host already running five other stacks, including the parts that surprised us."
+  },
+  {
+    "kind": "tutorial",
+    "slug": "deploy-openclaw-docker-compose",
+    "title": "Deploy OpenClaw on a WEC Instance via Docker Compose",
+    "text": "From a fresh WEC Instance to a self-hosted OpenClaw agent that actually answers, Docker Compose, your own model key, and every real error and fix from a live deploy."
+  },
+  {
+    "kind": "tutorial",
+    "slug": "eval-models-promptfoo-wiline-inference",
+    "title": "Evaluate your models with Promptfoo on the WEC Inference API",
+    "text": "Stop eyeballing LLM output. Build a real evaluation harness with Promptfoo pointed at the WEC Inference API, assertions, latency guardrails, JSON-schema checks, model-graded rubrics, an all-WEC model comparison, and a CI gate. Every command and result is real."
+  },
+  {
+    "kind": "tutorial",
+    "slug": "harden-container-privilege-non-root",
+    "title": "Root by default: hardening container privilege on a self-hosted AI stack",
+    "text": "Two of the six containers behind a live Langfuse deployment were running as root, for no reason anyone chose. Fixing it took one line each, and broke a service that had nothing to do with the fix. A real conversion, a real coordination failure, and how to catch both."
+  },
+  {
+    "kind": "tutorial",
+    "slug": "harden-docker-networks-multi-agent",
+    "title": "Your firewall is lying to you: hardening Docker networks for multi-agent systems",
+    "text": "A box running five agent stacks, a firewall set to deny everything, and services still answering from the public internet. We probe a real deployment, find a database with no password, prove why UFW never sees Docker traffic, and fix it four ways, every command and result from a live run."
+  },
+  {
+    "kind": "tutorial",
+    "slug": "intent-routed-retrieval-wec",
+    "title": "Route each question to the right Qdrant collection, with one embedder",
+    "text": "A single mixed vector collection lets a question about firewalls pull back storage chunks. Split the corpus into one Qdrant collection per domain, classify the question by matching it against per-domain centroids, all on WEC's bge-m3, one embedder, and search only the collection that fits."
+  },
+  {
+    "kind": "tutorial",
+    "slug": "langgraph-multi-agent-handoff-state",
+    "title": "Hand work between LangGraph agents without corrupting shared state",
+    "text": "A supervisor routes work to specialists, an agent hands off mid-task, and two agents write the same state key in the same step. One of those raises an error rather than picking a winner, and the routing decision costs 412 output tokens to say one word."
+  },
+  {
+    "kind": "tutorial",
+    "slug": "langgraph-stateful-agent-wec-instance",
+    "title": "Checkpoint a LangGraph agent on a WEC Instance so crashes cost you nothing",
+    "text": "Persist agent state to Postgres on a WEC Instance, call a model on the WEC Inference API, then kill the process mid-run twice and resume both times from exactly where it stopped, plus the human-approval pause, and the interrupt that silently fires your side effects twice."
+  },
+  {
+    "kind": "tutorial",
+    "slug": "litellm-complexity-routing",
+    "title": "LiteLLM complexity routing: the right model for each request, and what it costs in latency",
+    "text": "How LiteLLM's complexity router decides which model answers a request, the seven scoring dimensions, the arithmetic on a real prompt, and a measured comparison of the free keyword scorer against an LLM classifier."
+  },
+  {
+    "kind": "tutorial",
+    "slug": "load-test-llm-gateway-blocking-callback",
+    "title": "Load test an LLM gateway and find the stall the median hides",
+    "text": "Part 4 measured a blocking call in a callback at 200-350ms and said the real damage only shows under concurrency. This runs it: sixteen requests at once, with a control against the upstream so you can tell your gateway's fault from the model's. The medians of the two versions are almost identical."
+  },
+  {
+    "kind": "tutorial",
+    "slug": "mask-logs-not-responses-langfuse-gateway",
+    "title": "Clean traces, untouched answers: masking PII in LiteLLM's logs without corrupting the response",
+    "text": "Send a gateway's traffic to Langfuse and the model's own reply carries the PII straight back into your traces. Widen Presidio's scope and it masks the answer your users receive instead. Neither setting gives you both, so here is a forty-line callback that does, measured, and with the mistake that quietly makes it slower."
+  },
+  {
+    "kind": "tutorial",
+    "slug": "mask-pii-llm-gateway-presidio",
+    "title": "Mask PII at the gateway: set up Presidio, plus the one line the docs leave out",
+    "text": "Set up PII masking on a self-hosted LLM gateway with Presidio. Masking can sit in three places, before the model, on the response, or only on the path to your logs, and only one keeps your app working. Follow the documented config and your model's answers come back redacted; here is why, and the single setting that fixes it."
+  },
+  {
+    "kind": "tutorial",
+    "slug": "mcp-governed-tools-agent-elicitation",
+    "title": "Book appointments and refund invoices from a LangGraph agent over MCP",
+    "text": "The scheduler and billing agents from Parts 1 and 2 never actually scheduled or billed anything. This gives them a calendar, a customer list and a refund that no model can issue alone, over MCP, on the stateless spec, with the model on WEC Inference."
+  },
+  {
+    "kind": "tutorial",
+    "slug": "mcp-server-jwt-auth",
+    "title": "The wrong valid token: authenticating an MCP tools server with authentik",
+    "text": "Agent orchestration part 4 scoped tools in the client and admitted the server still trusted whoever reached the port."
+  },
+  {
+    "kind": "tutorial",
+    "slug": "netbird-mesh-vpn-openclaw",
+    "title": "Make OpenClaw private with a NetBird mesh VPN",
+    "text": "Put OpenClaw on a private mesh with NetBird, repoint your hostname at the mesh IP, and close the public ports, so the same chat URL works only for your devices. Real commands and gotchas from a live run."
+  },
+  {
+    "kind": "tutorial",
+    "slug": "oauth2-client-credentials-agent-gateway",
+    "title": "The key that expires: giving an agent its own identity at the gateway",
+    "text": "Part 4 ended with a shell, a static key and a model that answered. This replaces that key with a token your identity provider issues, that carries a scope, and that dies after five minutes. authentik issues it over client credentials, the gateway verifies it in twenty-five lines, and three status codes prove the boundary."
+  },
+  {
+    "kind": "tutorial",
+    "slug": "observe-production-langfuse-wiline",
+    "title": "Catch what your tests miss: observe and score your WEC app in production with Langfuse",
+    "text": "CI evals pass on a fixed test set, but production sends inputs you never tested. Self-host Langfuse on a WEC Instance, trace every real call, auto-score live traffic with an LLM judge, drill into the exact step that broke, and feed failures back to make your evals stronger. Every command, and every dead end, is real."
+  },
+  {
+    "kind": "tutorial",
+    "slug": "per-tool-scopes-mcp-challenge",
+    "title": "Give each MCP tool its own scope, and return a refusal the client can act on",
+    "text": "Part 6 gated the whole server with one scope, which meant the token that let an agent look up a customer also let it issue refunds. Splitting that per tool is easy."
+  },
+  {
+    "kind": "tutorial",
+    "slug": "rag-docs-assistant-wiline-inference",
+    "title": "The capstone: build, evaluate, and observe a RAG docs assistant on the WEC API",
+    "text": "Build a production-shaped RAG service in Docker: scrape a real docs site, embed locally, generate on the WEC Inference API, then catch a real hallucination, root-cause it to your own scraper, fix it, and pin it with a regression test. Every command, number, and error is real."
+  },
+  {
+    "kind": "tutorial",
+    "slug": "rootless-docker-agent-host",
+    "title": "Move the Docker daemon off root so a container escape lands on an ordinary user",
+    "text": "If you can run docker without sudo, you can already read every file on the machine. Not through a bug, that is how Docker is built. One command proves it. For a host running agents that execute generated code, that is the whole attack, and Part 2's non-root containers do not touch it."
+  },
+  {
+    "kind": "tutorial",
+    "slug": "run-openclaw-on-wec-models",
+    "title": "Run OpenClaw on WEC Models",
+    "text": "Swap the closed provider for WiLine's own inference: point your self-hosted OpenClaw agent at WEC Models, same box, a base-URL/key/model change, no per-token lock-in."
+  },
+  {
+    "kind": "tutorial",
+    "slug": "sandbox-untrusted-agent-code",
+    "title": "Sandbox the code your agent writes, and prove every limit actually applied",
+    "text": "OWASP names running model-generated code through exec or eval as its own vulnerability, tells you to treat the model as untrusted, and says nothing about how to contain it. So we built the containment: no network, 256 MB, 64 processes, read-only disk, no capabilities. Every one of those held."
+  },
+  {
+    "kind": "tutorial",
+    "slug": "scoped-mcp-tools-per-agent",
+    "title": "Split one MCP toolbox between two agents so the scheduler cannot issue refunds",
+    "text": "Part 3 handed one agent all five tools and let a human pause guard the dangerous one. That guard depends on the model asking. This splits the same MCP server between a scheduler and a billing agent, so the scheduler cannot refund an invoice for the simplest reason available, the tool was never in its list."
+  },
+  {
+    "kind": "tutorial",
+    "slug": "seccomp-apparmor-agent-ebpf",
+    "title": "Trace your agent's syscalls with eBPF, then deny the rest",
+    "text": "Part 9 sandboxed the code your agent writes, but left seccomp=unconfined, which lets that code unshare into a new user namespace and become root. Here we record the syscalls the agent actually makes, with eBPF, and generate a profile that allows those and errors on everything else."
+  },
+  {
+    "kind": "tutorial",
+    "slug": "secure-openclaw-caddy-https",
+    "title": "Secure OpenClaw with a Caddy reverse proxy + HTTPS",
+    "text": "Put Caddy in front of OpenClaw for real HTTPS and device-paired auth, then close the gateway's ports so the proxy is the only way in, gotchas and all."
+  },
+  {
+    "kind": "tutorial",
+    "slug": "self-host-hermes-agent",
+    "title": "Self-host the Hermes Agent with persistent memory",
+    "text": "Deploy Nous Research's open-source Hermes Agent on your WEC Instance, with SQLite-backed persistent memory that survives a full reboot. Real install, model config, and a memory-survives-restart test."
+  },
+  {
+    "kind": "tutorial",
+    "slug": "sso-langfuse-authentik-oidc",
+    "title": "One login for everything: putting authentik in front of a self-hosted app",
+    "text": "Part 2 fixed how containers run. This fixes who gets to log in. Deploy authentik as your own identity provider, connect Langfuse to it over OIDC, and understand the pieces, provider, application, redirect URI, scopes, instead of copying a config."
+  },
+  {
+    "kind": "tutorial",
+    "slug": "structured-output-evals-wiline-inference",
+    "title": "Trustworthy JSON: schema-validate your model's structured output",
+    "text": "LLMs promise JSON and deliver markdown fences and reasoning. Build a Promptfoo eval that classifies support tickets into schema-validated JSON on the WEC Inference API, with transforms to recover messy output, a model-reliability matrix, and a CI gate. Every command and result is real."
+  },
+  {
+    "kind": "tutorial",
+    "slug": "synthetic-eval-datasets-wiline-inference",
+    "title": "Stop hand-writing test cases: generate an eval dataset with the WEC API",
+    "text": "Two hand-typed test cases aren't an eval. Use the WEC Inference API to generate a labeled evaluation dataset, then validate and curate it, because generated labels aren't automatically correct."
+  },
+  {
+    "kind": "tutorial",
+    "slug": "telegram-on-hermes",
+    "title": "Migrate OpenClaw's Telegram Bot to Hermes",
+    "text": "Move the same Telegram bot from the OpenClaw series onto Hermes, same chat, same users, a different agent answering underneath. Real setup wizard, a real allowlist gotcha, and proof it answers."
+  },
+  {
+    "kind": "tutorial",
+    "slug": "web-search-wiline-inference",
+    "title": "Add web search to your WEC Inference calls",
+    "text": "Your RAG assistant answers great from your docs, but not about anything recent. WEC Inference now has a built-in web-search tool: add it to a chat call and the model pulls in current info. A quick before/after test."
+  },
+  {
+    "kind": "tutorial",
+    "slug": "whatsapp-ai-assistant-evolution-api",
+    "title": "Build a WhatsApp AI assistant from scratch with Evolution and the WEC API",
+    "text": "Self-host a programmable WhatsApp gateway (Evolution API) and write the ~50-line bridge that turns it into an AI assistant, webhook in, LLM out, reply back."
+  },
+  {
+    "kind": "article",
+    "slug": "agent-web-search-domain-allowlist",
+    "title": "An agent can narrow its own web search, but never widen it",
+    "text": "AWS gave agent web search a list of allowed sites on 19 August. The admin sets one list, the agent can set another, and when they disagree the agent's list can only make the search smaller. That one rule is the difference between a guardrail and a note in the prompt."
+  },
+  {
+    "kind": "article",
+    "slug": "glm-5-2-open-weight-top-10",
+    "title": "GLM-5.2: the only open-weight model in the top 10, and you can run it on WEC",
+    "text": "GLM-5.2 is the lone open-weight, MIT-licensed model holding its own against the proprietary frontier, a 1M-token context and top open-source coding scores. And it's available on WiLine Edge Cloud."
+  },
+  {
+    "kind": "article",
+    "slug": "gpt-5-6-token-economics",
+    "title": "GPT-5.6: OpenAI's new pitch is cheaper per task, not just smarter, verify it on your workload before you switch",
+    "text": "GPT-5.6 (Luna, Terra, Sol) ships with a claim aimed straight at your bill: frontier coding scores on half the output tokens. What that means for agent economics, why you should verify it on your own workload, and how to build so model choice stays a config change."
+  },
+  {
+    "kind": "article",
+    "slug": "langchain-mcp-first-class",
+    "title": "LangChain Just Made MCP First-Class, We Ran It the Same Day, and Three Things Don't Work Yet",
+    "text": "MCP support moved into the langchain package today, built on FastMCP, with elicitation as a LangGraph interrupt and a cacheable tool catalog. We installed it the same afternoon and pointed it at a server we wrote against the new spec."
+  },
+  {
+    "kind": "article",
+    "slug": "litellm-rust-gateway",
+    "title": "Why LiteLLM Is Rewriting Its Gateway in Rust, and Why AI Developers Should Care",
+    "text": "LiteLLM is moving its AI gateway from Python to Rust. It's a signal that AI gateways are becoming critical infrastructure, with real consequences for latency, cost, and reliability on WiLine Edge Cloud."
+  },
+  {
+    "kind": "article",
+    "slug": "llm-router-cannot-classify-yes",
+    "title": "A router that can't see the conversation can't classify \"yes\"",
+    "text": "LiteLLM ran 5,600 live classifier calls to answer one question: how much of the conversation does a model router need to see? On the follow-ups that only make sense against history, agreement went from 14% to 78%, and the completion bill more than doubled, because two thirds of them had been going to the cheapest model."
+  },
+  {
+    "kind": "article",
+    "slug": "loop-engineering-graph-engineering-what-survives",
+    "title": "'Loop Engineering Is Dead', and the Real Story Is Weirder Than the Obituary",
+    "text": "In June, 'loop engineering' got a name. Six weeks later it was declared dead, and the industry answered with vendor guides, competing definitions, and a wave of SEO."
+  },
+  {
+    "kind": "article",
+    "slug": "mask-your-logs-not-your-prompts",
+    "title": "Mask Your Logs, Not Your Prompts",
+    "text": "The most common LLM privacy advice, scrub personal data out of the prompt before the model sees it, aims at the wrong risk and quietly makes the model dumber. Here's what the research actually shows, and where the masking really belongs."
+  },
+  {
+    "kind": "article",
+    "slug": "mcp-2026-07-28-spec",
+    "title": "MCP Just Shipped Its Biggest Update Ever, Here's What Actually Changes for AI Agent Engineers",
+    "text": "The 2026-07-28 MCP specification rips out sessions and rewrites authorization. If you build or run MCP servers, this changes your infrastructure, your auth flow, and your deprecation clock, whether you asked for it or not."
+  },
+  {
+    "kind": "article",
+    "slug": "mcp-progressive-discovery-prompt-cache",
+    "title": "MCP's Fix for Bloated Tool Catalogues Has a Bill Attached, And It's in the Docs, Not the Roadmap",
+    "text": "The MCP roadmap names tool-catalogue bloat as a priority. The client documentation already ships the fix, progressive discovery, with a search_tools meta-tool, and the same page warns that it can cost more than it saves, because loading definitions mid-conversation invalidates the provider's prompt cache."
+  },
+  {
+    "kind": "article",
+    "slug": "muse-glimmer-30b-local-agentic-model",
+    "title": "Muse Glimmer: a 30B agentic model that runs on one GPU, no data center required",
+    "text": "Meta released a 30B multimodal model built for local agent workloads, beats Gemma4 and holds its own against Qwen3.6 on agentic benchmarks, and fits on a single consumer GPU. Here's what's actually new, and what it'd take for it to land on WEC."
+  },
+  {
+    "kind": "article",
+    "slug": "pfizer-gateway-silent-throughput-bug",
+    "title": "The bug that halved a gateway's throughput without a single error",
+    "text": "An engineer wrote a setting that said do not encrypt this connection. The system encrypted it anyway, then sat waiting for a reply that never came. Throughput fell by half, every request still returned success, and no dashboard showed a problem."
+  },
+  {
+    "kind": "article",
+    "slug": "router-classifier-tax-system-one-jev",
+    "title": "Jev: a decision model you put in front of your LLMs to route traffic",
+    "text": "Jev is TypeSafe's first model, it doesn't chat, it decides. Give it a request and it returns one structured label in about 127 ms. LiteLLM wired it into its Auto Router as the classifier and clocked it 5.43x faster and 96% cheaper than a Haiku doing the same job."
+  },
+  {
+    "kind": "article",
+    "slug": "spec-driven-development-solution-to-vibe-coding",
+    "title": "Spec-Driven Development: is it the solution to Vibe Coding?",
+    "text": "A GitHub toolkit with 127k stars says you should write the spec before the code, and let the agent build from it. I ran it, then read the two engineers who tested it properly, and both reached for the same comparison: the last time our industry tried generating code from documents."
+  }
+]

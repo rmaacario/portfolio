@@ -1,0 +1,98 @@
+---
+import { evaluation } from "../data/content";
+import Icon from "./Icon.astro";
+import ToolName from "./ToolName.astro";
+---
+
+<section class="section evaluation" id="evaluation">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Testing and tracking LLMs</h2>
+    </div>
+    <p class="lead reveal">{evaluation.lead}</p>
+
+    <div class="columns">
+      {
+        evaluation.groups.map((group, i) => (
+          <div class="column reveal" data-delay={`${i * 70}ms`}>
+            <h3 class="column-title">{group.title}</h3>
+            <ul>
+              {group.items.map((item) => (
+                <li>
+                  <a href={item.href} target="_blank" rel="noopener">
+                    <span class="tools">
+                      {item.tools.map((name) => <ToolName name={name} />)}
+                    </span>
+                    <strong>{item.title}</strong>
+                    <span class="result">{item.result}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+
+    <a class="btn btn-ghost reveal" href={evaluation.allHref} target="_blank" rel="noopener">
+      All 38 tutorials <Icon name="external" size={15} />
+    </a>
+  </div>
+</section>
+
+<style>
+  .lead {
+    max-width: 68ch;
+    margin-bottom: 2.5rem;
+    color: var(--text-muted);
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem;
+    margin-bottom: 2rem;
+  }
+  .column-title {
+    padding-bottom: 0.8rem;
+    border-bottom: 2px solid var(--teal);
+    font-size: 1.3rem;
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    border-bottom: 1px solid var(--border);
+  }
+  li a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1.2rem 0;
+    color: inherit;
+    text-decoration: none;
+  }
+  li a:hover strong,
+  li a:focus-visible strong {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    margin-bottom: 0.2rem;
+  }
+  .result {
+    font-size: 0.93rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+  @media (max-width: 860px) {
+    .columns {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

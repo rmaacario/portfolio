@@ -1,0 +1,40 @@
+---
+import { techStack } from "../data/content";
+const { name } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const logo = techStack.flatMap((group) => group.items).find((item) => item.name === name);
+---
+
+<span class="tool">
+  {
+    logo && (
+      <img
+        class:list={{ "is-dark": logo.dark }}
+        src={`${base}logos/${logo.slug}.${logo.ext ?? "svg"}`}
+        alt=""
+        width="22"
+        height="22"
+      />
+    )
+  }
+  {name}
+</span>
+
+<style>
+  .tool {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text);
+  }
+  img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+  }
+  :global([data-theme="dark"]) .is-dark {
+    filter: brightness(0) invert(0.82);
+  }
+</style>

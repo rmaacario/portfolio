@@ -1,19 +1,17 @@
 ---
 import { experience, education, site } from "../data/content";
 import SymbolMark from "./SymbolMark.astro";
-import Avatar from "./Avatar.astro";
 ---
 
 <section class="section exp" id="experience">
-  <div class="exp-symbol"><SymbolMark variant="diamond" /></div>
+  <SymbolMark variant="diamond" side="right" top="18%" />
   <div class="container">
     <div class="section-head reveal">
-      <span class="section-num">03</span>
+      <span class="section-num">02</span>
       <h2 class="section-title">Experience</h2>
     </div>
 
     <div class="about reveal" data-delay="60ms">
-      <Avatar size={148} radius="16px" class="about-photo" />
       <p class="lead">{site.intro}</p>
     </div>
 
@@ -80,23 +78,9 @@ import Avatar from "./Avatar.astro";
     position: relative;
     overflow: hidden;
   }
-  .exp-symbol {
-    position: absolute;
-    top: 18%;
-    right: clamp(0.5rem, 2vw, 2rem);
-    height: clamp(120px, 14vw, 170px);
-    opacity: 0.4;
-    pointer-events: none;
-    z-index: 0;
-  }
   .exp .container {
     position: relative;
     z-index: 1;
-  }
-  @media (max-width: 900px) {
-    .exp-symbol {
-      display: none;
-    }
   }
   .about {
     display: flex;

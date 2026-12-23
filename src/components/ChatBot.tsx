@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { corpus, type Doc } from "../data/corpus";
+import { corpus } from "../data/corpus";
+import { buildIndex, contextText, search, searchQuery, type Index, type Source } from "../lib/retrieval";
+import AnswerText from "./AnswerText";
 import "./ChatBot.css";
 
-type Source = Doc & { score: number };
 type Turn = {
   role: "user" | "assistant";
   content: string;
@@ -15,16 +16,16 @@ type Turn = {
 const MODEL = "Xenova/all-MiniLM-L6-v2";
 // Set in .env as PUBLIC_CHAT_ENDPOINT once the Cloudflare Worker is deployed.
 const CHAT_ENDPOINT = import.meta.env.PUBLIC_CHAT_ENDPOINT as string | undefined;
-const TOP_K = 4;
+const HISTORY_TURNS = 6;
 
 const WELCOME =
-  "Puranga ára! 👋 (that's “good day” in Nheengatu) I'm Rafael's assistant 🌿 Ask me anything about his experience, research, or what he can build for you — every answer is grounded in his portfolio, with sources you can check.";
+  "Puranga ára! 👋 That's “good day” in Nheengatu. I'm Rafael's assistant. Ask me about his work, research or projects, in English, Portuguese or Spanish. You can open the sources under each answer.";
 
 const EXAMPLES = [
-  "What does Rafael do?",
+  "What has he put in production?",
+  "How does he catch wrong AI answers?",
+  "Quais projetos dele têm código público?",
   "Tell me about his work on Indigenous languages",
-  "Can he build a chatbot over my documents?",
-  "How does he evaluate machine-translation quality?",
 ];
 
 // Compact robot mascot for the chat header and assistant bubbles —
@@ -57,28 +58,6 @@ function BotAvatar({ size = 40 }: { size?: number }) {
   );
 }
 
-function cosine(a: number[], b: number[]): number {
-  // Model output is L2-normalized, so dot product = cosine similarity.
-  let dot = 0;
-  for (let i = 0; i < a.length; i++) dot += a[i] * b[i];
-  return dot;
-}
-
-// Used when the model can't load (offline / blocked CDN).
-function keywordRank(query: string): Source[] {
-  const terms = query.toLowerCase().split(/\W+/).filter((t) => t.length > 2);
-  return corpus
-    .map((d) => {
-      const hay = (d.title + " " + d.text).toLowerCase();
-      const score =
-        terms.reduce((s, t) => s + (hay.includes(t) ? 1 : 0), 0) /
-        Math.max(terms.length, 1);
-      return { ...d, score };
-    })
-    .sort((a, b) => b.score - a.score)
-    .slice(0, TOP_K);
-}
-
 export default function ChatBot() {
   const [input, setInput] = useState("");
   const [turns, setTurns] = useState<Turn[]>([
@@ -89,7 +68,7 @@ export default function ChatBot() {
   const [busy, setBusy] = useState(false);
 
   const extractor = useRef<any>(null);
-  const docVecs = useRef<number[][] | null>(null);
+  const index = useRef<Index | null>(null);
   const threadRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -102,7 +81,7 @@ export default function ChatBot() {
   }, []);
 
   const ensureModel = useCallback(async () => {
-    if (extractor.current && docVecs.current) return true;
+    if (extractor.current && index.current) return true;
     try {
       const { pipeline, env } = await import("@huggingface/transformers");
       env.allowLocalModels = false;
@@ -114,7 +93,7 @@ export default function ChatBot() {
           }
         },
       });
-      docVecs.current = await embed(corpus.map((d) => `${d.title}. ${d.text}`));
+      index.current = await buildIndex(corpus, embed);
       return true;
     } catch (e) {
       console.error("transformers.js failed, using keyword fallback", e);
@@ -127,12 +106,8 @@ export default function ChatBot() {
   const retrieve = useCallback(
     async (q: string): Promise<Source[]> => {
       const ok = await ensureModel();
-      if (!ok) return keywordRank(q);
-      const [qVec] = await embed([q]);
-      return corpus
-        .map((d, i) => ({ ...d, score: cosine(qVec, docVecs.current![i]) }))
-        .sort((a, b) => b.score - a.score)
-        .slice(0, TOP_K);
+      if (!ok) return search(await buildIndex(corpus), q);
+      return search(index.current!, q, embed);
     },
     [ensureModel, embed]
   );
@@ -145,7 +120,9 @@ export default function ChatBot() {
       setBusy(true);
       setTurns((t) => [...t, { role: "user", content: question }]);
 
-      const sources = await retrieve(question);
+      const past = turns.filter((t) => !t.welcome && !t.fallback && t.content);
+      const previous = past.filter((t) => t.role === "user").at(-1)?.content;
+      const sources = await retrieve(searchQuery(question, previous));
 
       // No backend wired yet: degrade gracefully to a retrieval-only reply.
       if (!CHAT_ENDPOINT) {
@@ -156,7 +133,7 @@ export default function ChatBot() {
             fallback: true,
             sources,
             content:
-              "Here are the most relevant pieces of Rafael's background for that — the live answer model isn't connected yet, but these are exactly the sources it would draw from:",
+              "The answer model isn't connected. These parts of Rafael's background are the closest match:",
           },
         ]);
         setBusy(false);
@@ -171,7 +148,8 @@ export default function ChatBot() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             question,
-            contexts: sources.map((s) => ({ title: s.title, text: s.text, href: s.href })),
+            history: past.slice(-HISTORY_TURNS).map(({ role, content }) => ({ role, content })),
+            contexts: sources.map((s) => ({ title: s.title, text: contextText(s) })),
           }),
         });
         if (!res.ok || !res.body) throw new Error(`HTTP ${res.status}`);
@@ -208,7 +186,7 @@ export default function ChatBot() {
               streaming: false,
               fallback: true,
               content:
-                "I couldn't reach the answer service just now — but here are the most relevant pieces of Rafael's background:",
+                "I couldn't reach the answer service just now. These parts of Rafael's background are the closest match:",
             };
           }
           return next;
@@ -217,7 +195,7 @@ export default function ChatBot() {
         setBusy(false);
       }
     },
-    [busy, retrieve]
+    [busy, retrieve, turns]
   );
 
   const onlyWelcome = turns.length === 1 && turns[0].welcome;
@@ -246,7 +224,15 @@ export default function ChatBot() {
               </span>
             )}
             <div className="cb-bubble">
-              {turn.content && <p className="cb-text">{turn.content}</p>}
+              {turn.content && (
+                <p className="cb-text">
+                  {turn.role === "assistant" ? (
+                    <AnswerText text={turn.content} sources={turn.sources} />
+                  ) : (
+                    turn.content
+                  )}
+                </p>
+              )}
               {turn.streaming && !turn.content && (
                 <span className="cb-typing"><i /><i /><i /></span>
               )}
@@ -254,7 +240,7 @@ export default function ChatBot() {
               {turn.sources && turn.sources.length > 0 && (
                 <details className="cb-sources" open={turn.fallback}>
                   <summary>
-                    {turn.fallback ? "Sources" : `Grounded in ${turn.sources.length} sources`}
+                    {turn.sources.length === 1 ? "1 source" : `${turn.sources.length} sources`}
                   </summary>
                   <div className="cb-sources-list">
                     {turn.sources.map((s) => (

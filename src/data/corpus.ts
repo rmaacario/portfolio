@@ -1,147 +1,334 @@
-/**
- * Knowledge base for the "Ask my portfolio" chatbot.
- * Each entry is embedded in-browser; a visitor's question is embedded the same
- * way and the top matches are retrieved and sent (as grounding context) to the
- * answer model — a real RAG pipeline. Keep entries factual and specific.
- */
+import library from "./library.json" with { type: "json" };
+
+export type DocLink = { label: string; href: string };
+
 export type Doc = {
   id: string;
   title: string;
   text: string;
   tag: string;
   href?: string;
+  links?: DocLink[];
+  // How visitors may ask about this in English, Portuguese and Spanish. Used for search only.
+  asks: string[];
 };
 
-export const corpus: Doc[] = [
+const profile: Doc[] = [
   {
     id: "about",
     title: "Who Rafael is",
     tag: "About",
-    text: "Rafael Macário Fernandes is an NLP Engineer and a PhD candidate in Computational Linguistics at the University of São Paulo (USP), based in São Paulo, Brazil. He builds and evaluates production chatbots, retrieval-augmented generation (RAG) pipelines, and machine-translation systems — with a focus on low-resource and Indigenous languages. He speaks Portuguese (native), English (C2), and Spanish (B2).",
+    text: "Rafael Macário Fernandes is an AI engineer and a PhD candidate in Computational Linguistics at the University of São Paulo (USP). He lives in São Paulo, Brazil, and works remotely. He builds LLM apps and agents, tests whether they work, tracks them in use and sets up the gateways, queues and access control behind them. He also writes technical documentation.",
+    asks: ["Who is Rafael and what does he do?", "Quem é o Rafael e o que ele faz?", "¿Quién es Rafael y a qué se dedica?"],
+  },
+  {
+    id: "languages",
+    title: "Languages Rafael speaks",
+    tag: "About",
+    text: "Rafael speaks Portuguese (native), English (C2, Cambridge certificate) and Spanish (B2, DELE certificate).",
+    asks: ["What languages does he speak? English level", "Quais idiomas ele fala? Nível de inglês", "¿Qué idiomas habla? Nivel de inglés"],
   },
   {
     id: "role-wiline",
-    title: "NLP Engineer at WiLine Networks",
+    title: "AI/NLP Engineer at WiLine Networks",
     tag: "Experience",
-    text: "From May 2025 to December 2026 Rafael was an NLP Engineer at WiLine Networks (Princeton, US · remote). He builds production chatbots and scalable RAG pipelines on LangChain, FAISS, and LLMs, wiring custom retrievers and APIs into high-availability services (FastAPI). He designed a multi-signal framework to detect RAG hallucinations, and automated multilingual documentation pipelines on GitLab with webhooks, DeepL, and LLMs.",
+    links: [
+      { label: "AI agent on wiline.com", href: "https://www.wiline.com" },
+      { label: "White paper", href: "https://wec.wiline.com/resources/rag-hallucination-eval" },
+    ],
+    text: "Rafael was an AI/NLP Engineer at WiLine Networks (US, remote) from May 2025 to December 2026. He led the AI project, chose the architecture and reviewed pull requests. He built six AI agents that went into production, the service that checks their answers, and an SEO reporting tool.",
+    asks: ["Work experience, last job, leadership", "Experiência profissional, último emprego, liderança", "Experiencia laboral, último trabajo, liderazgo"],
   },
   {
-    id: "rag-chatbots",
-    title: "Production RAG chatbots at WiLine",
+    id: "agents",
+    title: "Six AI agents in production",
     tag: "Production",
-    href: "https://connect.wiline.com/",
-    text: "Rafael builds WiLine's production retrieval-augmented chatbots end to end — both the public in-product assistants embedded on the product sites (Connect, SD-WAN, WiLine Edge Cloud) and internal RAG bots that answer over the company's internal documentation. Custom retrievers connect a FAISS vector store to LLMs on LangChain, returning grounded, cited answers, shipped as live chat widgets visitors can actually use.",
+    href: "https://www.wiline.com",
+    links: [
+      { label: "wiline.com", href: "https://www.wiline.com" },
+      { label: "Connect", href: "https://connect.wiline.com/" },
+      { label: "SD-WAN", href: "https://sd-wan.wiline.com/" },
+      { label: "Edge Cloud", href: "https://wec.wiline.com/docs" },
+      { label: "2gether", href: "https://2gether-docs.wiline.com/" },
+    ],
+    text: "Rafael built six LangChain agents that ran in production at WiLine. Five are for customers and website visitors, and one is internal, for the network operations team. They call APIs to check coverage by address, look up plans and prices, pass contacts to sales and open support tickets. The five public ones are at wiline.com, connect.wiline.com, sd-wan.wiline.com, wec.wiline.com/docs and 2gether-docs.wiline.com.",
+    asks: ["AI agents and chatbots he built, tool calling", "Agentes de IA e chatbots que ele criou em produção", "Agentes de IA y chatbots que creó en producción"],
+  },
+  {
+    id: "rag-services",
+    title: "The RAG services behind the agents",
+    tag: "Production",
+    text: "Rafael wrote all the microservices behind WiLine's chatbots in Python: crawling, chunking, embeddings, hybrid search and reranking. The search combines FAISS and BM25, and a cross-encoder reranks the results. Pages are split by type, so an FAQ, a product catalog and an article are each handled differently. Other developers built the login, the user database and the front end of the multi-client platform.",
+    asks: ["RAG architecture, retrieval, chunking, embeddings, reranking, vector search", "Arquitetura de RAG, busca, divisão de textos, embeddings", "Arquitectura RAG, búsqueda, fragmentos, embeddings"],
   },
   {
     id: "rag-eval",
-    title: "Evaluating RAG systems for hallucinations",
+    title: "A service that checks AI answers",
     tag: "Production",
     href: "https://wec.wiline.com/resources/rag-hallucination-eval",
-    text: "Rafael designed and published a multi-signal framework that detects hallucinations in RAG chatbots using natural-language inference (NLI), semantic similarity, and faithfulness scoring — turning quality signals into a production trust layer. It was released as a WiLine technical white paper.",
+    links: [
+      { label: "White paper", href: "https://wec.wiline.com/resources/rag-hallucination-eval" },
+    ],
+    text: "Rafael built a FastAPI service that checks each sentence of an AI answer against its source. A small natural-language inference model does the first check, sentence similarity catches paraphrases, and only suspicious answers go to an LLM judge. This avoids paying an LLM to judge every conversation. On 13 test cases, F1 rose from 0.857 to 0.933. He wrote a 19-page white paper about it.",
+    asks: ["How does he detect hallucinations and evaluate LLM answers?", "Como ele detecta alucinações e avalia respostas de IA?", "¿Cómo detecta alucinaciones y evalúa respuestas de IA?"],
   },
   {
-    id: "doc-automation",
-    title: "Multilingual documentation automation",
+    id: "call-summaries",
+    title: "Phone call summaries",
     tag: "Production",
-    text: "Rafael automated multilingual documentation workflows on GitLab using webhooks, DeepL, and LLMs to translate, generate, and keep technical content in sync across languages.",
+    text: "Rafael connected the checking service to WiLine's phone system through RabbitMQ. It receives the call transcript, summarizes it with BART and scores how faithful the summary is and the sentiment of the call. One server handled 356 summaries in a week. He did not build the model that transcribes the calls.",
+    asks: ["Voice, phone calls, transcripts, summaries, sentiment", "Voz, ligações telefônicas, transcrições, resumos", "Voz, llamadas telefónicas, transcripciones, resúmenes"],
   },
   {
-    id: "role-techwriter",
-    title: "Technical Writer at WiLine Networks",
-    tag: "Experience",
-    text: "From September 2024 to May 2025 Rafael was a Technical Writer at WiLine Networks (remote). He developed and maintained clear, multilingual product documentation with Docusaurus, extended the docs sites with custom React/CSS/JavaScript and chat-based assistance, and integrated Google Analytics and Tag Manager to track engagement and optimize content.",
+    id: "infrastructure",
+    title: "Infrastructure and performance work",
+    tag: "Production",
+    text: "Rafael works with Docker, Kubernetes, GitLab CI, RabbitMQ and PostgreSQL. In one case PyTorch was ignoring the CPU limit set in Kubernetes. After he fixed the thread count and gave it more CPU, a test transcript went from 26 to 13 seconds. He also wrote 72 pytest tests for the checking service.",
+    asks: ["Kubernetes, Docker, CI/CD, deployment, latency, tests", "Infraestrutura, implantação, desempenho, testes automatizados", "Infraestructura, despliegue, rendimiento, pruebas"],
+  },
+  {
+    id: "seo-tool",
+    title: "Monthly SEO reports written by AI",
+    tag: "Production",
+    links: [
+      { label: "Sample version on GitHub", href: "https://github.com/rmaacario/seo-report" },
+    ],
+    text: "Rafael proposed and built a tool that collects Google Search Console and Google Analytics data for three WiLine products. GPT-4o writes the findings and what to improve, and each product manager gets a PDF by email every month. A Plotly Dash dashboard shows the history and a six-month forecast. The monthly report runs in GitLab CI, and Kubernetes runs the dashboard and the daily data update. Data is stored in PostgreSQL. The original belongs to WiLine. A new version with made-up data is public on GitHub.",
+    asks: ["SEO, Google Analytics, dashboards, reports, automation, data pipeline", "Relatórios de SEO, painel de dados, automação", "Informes de SEO, panel de datos, automatización"],
+  },
+  {
+    id: "parser-repair",
+    title: "A parser that repairs itself",
+    tag: "Open source",
+    href: "https://github.com/rmaacario/parser-repair-loop",
+    links: [
+      { label: "Code on GitHub", href: "https://github.com/rmaacario/parser-repair-loop" },
+    ],
+    text: "In this public project, Claude Code fixes a web scraper when the page changes and the parser breaks. It works through four tools from a small MCP server, tests its fix against every page saved before, and a person approves the change. It handled nine of nine test cases, on small pages, at about 3 to 4 cents per repair.",
+    asks: ["Claude Code, MCP, web scraping, coding agent, self-healing", "Raspagem de sites, conserto automático de código", "Extracción web, reparación automática de código"],
+  },
+  {
+    id: "health-insurance",
+    title: "Health insurance assistant",
+    tag: "Open source",
+    href: "https://github.com/rmaacario/health-insurance-rag",
+    links: [
+      { label: "Code on GitHub", href: "https://github.com/rmaacario/health-insurance-rag" },
+    ],
+    text: "In this public demo, you upload the PDF of a health plan and ask about costs, coverage and exclusions. It shows the passages it used and is told to say when the answer is not in the document. Built with FastAPI, LangChain, FAISS and GPT-4o-mini.",
+    asks: ["Questions over PDF documents, insurance", "Perguntas sobre documentos PDF, plano de saúde", "Preguntas sobre documentos PDF, seguro médico"],
+  },
+  {
+    id: "public-code",
+    title: "Rafael's public code on GitHub",
+    tag: "Open source",
+    href: "https://github.com/rmaacario",
+    links: [
+      { label: "SEO reports", href: "https://github.com/rmaacario/seo-report" },
+      { label: "Parser repair", href: "https://github.com/rmaacario/parser-repair-loop" },
+      { label: "Health insurance assistant", href: "https://github.com/rmaacario/health-insurance-rag" },
+      { label: "SHROOM-Visions", href: "https://github.com/rmaacario/shroom-visions-2026" },
+      { label: "Nheengatu", href: "https://github.com/rmaacario/nheengatu-crosslingual" },
+      { label: "AmericasNLP", href: "https://github.com/rmaacario/americasnlp2026-usp" },
+      { label: "Quechua speech", href: "https://github.com/rmaacario/qxp-simbig2026" },
+    ],
+    text: "Rafael's public repositories include monthly SEO reports with sample data, a loop that repairs broken web parsers, a health insurance assistant, and the code for research on hallucinations in image descriptions, Portuguese to Nheengatu, image captions in Indigenous languages and Quechua speech recognition. The code he wrote for WiLine is private.",
+    asks: ["GitHub, open source projects, public code, repositories", "Projetos com código público, código aberto, GitHub", "Proyectos con código público, código abierto, GitHub"],
+  },
+  {
+    id: "text-to-sql",
+    title: "Multi-agent Text-to-SQL",
+    tag: "Research",
+    text: "Rafael co-authored a paper at SBBD 2025 on a LangGraph system in which AI agents turn plain questions into database queries. Accuracy on the BIRD-SQL benchmark rose from 59.31% to 69.48%.",
+    asks: ["SQL, databases, LangGraph, multi-agent", "Banco de dados, consultas SQL, multiagente", "Bases de datos, consultas SQL, multiagente"],
+  },
+  {
+    id: "publications",
+    title: "Rafael's publications",
+    tag: "Research",
+    href: "https://aclanthology.org/people/rafael-fernandes/",
+    links: [
+      { label: "Hallucination paper", href: "https://aclanthology.org/2026.uncertainlp-main.47/" },
+      { label: "Nheengatu paper", href: "https://aclanthology.org/2026.latell-1.6/" },
+      { label: "Image captioning paper", href: "https://aclanthology.org/2026.americasnlp-6.25/" },
+      { label: "All papers on ACL Anthology", href: "https://aclanthology.org/people/r/rafael-fernandes/" },
+    ],
+    text: "Rafael's papers in 2026: hallucinated spans in image descriptions (UncertaiNLP workshop, EMNLP), cross-lingual transfer from Portuguese to Nheengatu (LaTeLL), and image captioning for Indigenous languages (AmericasNLP workshop, ACL). He also co-authored a Text-to-SQL paper (SBBD 2025) and published on machine translation of spatial language at PROPOR and AMTA in 2024.",
+    asks: ["Papers, publications, ACL Anthology, conferences", "Artigos publicados, publicações, conferências", "Artículos publicados, publicaciones, congresos"],
+  },
+  {
+    id: "shroom",
+    title: "Paper: hallucinations in image descriptions",
+    tag: "Research",
+    href: "https://aclanthology.org/2026.uncertainlp-main.47/",
+    links: [
+      { label: "Paper", href: "https://aclanthology.org/2026.uncertainlp-main.47/" },
+      { label: "Code", href: "https://github.com/rmaacario/shroom-visions-2026" },
+    ],
+    text: "For the SHROOM-Visions 2026 task, Rafael fine-tuned XLM-R to mark the words an AI invented when describing an image. He also probed the internal states of Qwen2-VL-2B, used as a stand-in for the models that wrote the descriptions. The probe found some signal (AUROC 0.652), but adding it did not clearly improve the result.",
+    asks: ["Vision-language model, probing, interpretability, SHROOM", "Modelos de visão e linguagem, alucinação em imagens", "Modelos de visión y lenguaje, alucinaciones en imágenes"],
+  },
+  {
+    id: "cross-lingual",
+    title: "Paper: Portuguese to Nheengatu",
+    tag: "Research",
+    href: "https://aclanthology.org/2026.latell-1.6/",
+    links: [
+      { label: "Paper", href: "https://aclanthology.org/2026.latell-1.6/" },
+      { label: "Code", href: "https://github.com/rmaacario/nheengatu-crosslingual" },
+    ],
+    text: "Rafael's LaTeLL 2026 paper studies transfer from Portuguese to Nheengatu, an Indigenous language of the Brazilian Amazon. He assembled a parallel corpus of 4,997 cleaned sentence pairs from four sources, the Brazilian Constitution among them. A fine-tuned XLM-R ranks the right translation first 24.7% of the time, against 14.5% for LaBSE.",
+    asks: ["Nheengatu, Indigenous languages, low-resource languages", "Línguas indígenas, nheengatu, poucos recursos", "Lenguas indígenas, nheengatu, pocos recursos"],
+  },
+  {
+    id: "americasnlp",
+    title: "Paper: image captions in Indigenous languages",
+    tag: "Research",
+    href: "https://aclanthology.org/2026.americasnlp-6.25/",
+    links: [
+      { label: "Paper", href: "https://aclanthology.org/2026.americasnlp-6.25/" },
+      { label: "Code", href: "https://github.com/rmaacario/americasnlp2026-usp" },
+    ],
+    text: "For the AmericasNLP 2026 task, Rafael built a system that describes images in Guaraní, Nahuatl, Wixárika, Maya Yucateco and Bribri. Qwen3-VL writes the description and a fine-tuned NLLB-200 translates it. It placed third in Guaraní in the human evaluation.",
+    asks: ["Guaraní, image captioning, NLLB, Qwen, AmericasNLP", "Legendas de imagens em línguas indígenas, guarani", "Descripción de imágenes en lenguas indígenas, guaraní"],
+  },
+  {
+    id: "speech",
+    title: "Speech recognition for Indigenous languages",
+    tag: "Research",
+    href: "https://github.com/rmaacario/qxp-simbig2026",
+    links: [
+      { label: "Quechua code", href: "https://github.com/rmaacario/qxp-simbig2026" },
+    ],
+    text: "Rafael fine-tuned speech recognition models for Puno Quechua (w2v-BERT 2.0 and XLS-R) and for Kadiwéu, where he adapted MMS-1B with only 31.4 minutes of audio and reached about 20% character error in cross-validation. The Kadiwéu paper was accepted at ComputEL 2027.",
+    asks: ["Speech recognition, ASR, audio, Quechua, Kadiwéu", "Reconhecimento de fala, áudio, quéchua", "Reconocimiento de voz, audio, quechua"],
+  },
+  {
+    id: "phd",
+    title: "PhD research at USP",
+    tag: "Education",
+    text: "Rafael is doing a PhD in Computational Linguistics at the University of São Paulo, from 2024 to 2028. He studies transfer from Portuguese to Nheengatu and whether centuries of contact between the two languages help models learn it.",
+    asks: ["PhD, doctorate, research topic", "Doutorado, tema de pesquisa", "Doctorado, tema de investigación"],
+  },
+  {
+    id: "education",
+    title: "Degrees",
+    tag: "Education",
+    text: "Rafael has an MA in Computational Linguistics from USP (2022 to 2024) and a BA in Languages, English and Portuguese, from UFV (2017 to 2021). He also took a USP course in statistics and optimization for data science in 2025. His PhD at USP is in progress.",
+    asks: ["Education, university, degree, master's", "Formação, faculdade, mestrado, graduação", "Formación, universidad, maestría, estudios"],
+  },
+  {
+    id: "thesis",
+    title: "Master's thesis on machine translation",
+    tag: "Research",
+    href: "https://teses.usp.br/teses/disponiveis/8/8139/tde-10122024-105745/en.html",
+    links: [
+      { label: "Thesis", href: "https://teses.usp.br/teses/disponiveis/8/8139/tde-10122024-105745/en.html" },
+    ],
+    text: "Rafael's master's thesis compares open-source LLMs with neural machine translation systems on spatial prepositions, from English to Brazilian Portuguese subtitles. He used BLEU, METEOR, BERTScore, COMET and TER, plus manual error analysis.",
+    asks: ["Machine translation quality, BLEU, COMET, thesis", "Qualidade de tradução automática, dissertação", "Calidad de traducción automática, tesis"],
   },
   {
     id: "role-intento",
     title: "Linguist Analyst at Intento",
     tag: "Experience",
-    text: "From October 2023 to January 2024 Rafael was a Linguist Analyst at Intento, Inc. (San Francisco, remote). He ran multilingual machine-translation and AI evaluations across generative tasks such as summarization and speech recognition, built and automated evaluation pipelines in Python (spaCy, pandas, sacreBLEU), and delivered benchmarking reports and improvement proposals adopted by client-facing teams.",
+    text: "From October 2023 to January 2024 Rafael worked remotely for Intento, a US company. He evaluated translation, summarization and speech systems, wrote Python scripts for repeated checks and turned the problems found into requirements for the R&D team.",
+    asks: ["Intento, evaluation of translation and speech AI", "Intento, avaliação de tradução e fala", "Intento, evaluación de traducción y voz"],
   },
   {
-    id: "phd",
-    title: "PhD research at USP",
-    tag: "Research",
-    text: "Rafael's doctoral research (USP, 2024–present) is on cross-lingual transfer from Portuguese to Nheengatu, using contact-induced language convergence as a computational bridge for low-resource Indigenous NLP. It centers on transfer learning and language-contact effects rather than prompting.",
-  },
-  {
-    id: "cross-lingual",
-    title: "Cross-lingual transfer: Portuguese ↔ Nheengatu",
-    tag: "Research",
-    href: "https://github.com/rmaacario/nhengatu-constitution",
-    text: "Rafael built a 5,028-pair Portuguese–Nheengatu parallel corpus from the Brazilian constitution, then ran four cross-lingual experiments — Word2Vec, fastText, Procrustes/VecMap alignment, and fine-tuned XLM-R — for this Indigenous low-resource language. Fine-tuning lifted cross-lingual sentence retrieval to P@1 24.7% / MRR 0.37, a 22× gain over zero-shot.",
-  },
-  {
-    id: "americasnlp",
-    title: "USP at AmericasNLP 2026 — culturally-aware captioning",
-    tag: "Research",
-    href: "https://github.com/rmaacario/americasnlp2026-usp",
-    text: "Rafael's sole-author system for the AmericasNLP 2026 shared task (ACL 2026, San Diego) does culturally-aware image captioning across five Indigenous languages — Guaraní, Nahuatl, Wixárika, Maya Yucateco, and Bribri. A two-stage pipeline pairs a vision-language model (Qwen3-VL) under cultural prompting with a fine-tuned NLLB-200, exposing tokenizer gaps and domain-fit effects. It placed 3rd in human evaluation out of 8 teams.",
-  },
-  {
-    id: "thesis",
-    title: "Master's thesis — LLMs vs NMT for spatial language",
-    tag: "Research",
-    href: "https://teses.usp.br/teses/disponiveis/8/8139/tde-10122024-105745/en.html",
-    text: "Rafael's MA thesis (USP, 2022–2024), “Open-Source LLMs vs. NMT Systems: Translating Spatial Language in EN–PT-br Subtitles,” compares open-source large language models against neural machine translation for translating spatial prepositions from English to Brazilian Portuguese subtitles, evaluated with BLEU, METEOR, BERTScore, COMET, and TER plus manual error analysis.",
-  },
-  {
-    id: "bert",
-    title: "Fine-tuning BERT for text classification",
-    tag: "Open source",
-    href: "https://github.com/rmaacario/Fine-Tune-BERT-for-Text-Classification-with-TensorFlow",
-    text: "A reproducible walkthrough for fine-tuning BERT on a text-classification task with TensorFlow, covering tokenization, training, and evaluation.",
-  },
-  {
-    id: "pystrips",
-    title: "PyStrips — classical PDDL/STRIPS planner",
-    tag: "Open source",
-    href: "https://github.com/rmaacario/AI-agents",
-    text: "A heuristic forward-search planner for PDDL/STRIPS based on the HSP framework: it parses a domain and problem, grounds the actions, and solves with progression search using the h_add, h_max, or FastForward (h_ff) heuristics.",
-  },
-  {
-    id: "docs-eng",
-    title: "Documentation engineering — WiLine Edge Cloud",
-    tag: "Experience",
+    id: "docs",
+    title: "Documentation built from zero",
+    tag: "Writing",
     href: "https://wec.wiline.com/docs",
-    text: "Rafael owns WiLine Edge Cloud's documentation end to end: he designs and builds the Docusaurus docs sites themselves (React/CSS/JavaScript), writes every guide, and ships the in-product AI assistant. He builds and writes three documentation platforms — WiLine Edge Cloud (WEC), SD-WAN, and Connect — each with its own product identity.",
+    links: [
+      { label: "Edge Cloud docs", href: "https://wec.wiline.com/docs" },
+      { label: "Connect docs", href: "https://connect.wiline.com/" },
+      { label: "SD-WAN docs", href: "https://sd-wan.wiline.com/" },
+      { label: "2gether docs", href: "https://2gether-docs.wiline.com/" },
+    ],
+    text: "WiLine had no documentation when Rafael joined as a Technical Writer in September 2024. He wrote it from scratch for four products: Edge Cloud, Connect, SD-WAN and 2gether. He built the sites in Docusaurus, React and TypeScript, and automated the Spanish versions with DeepL. He also made a form that let the network team submit pages for his review.",
+    asks: ["Technical writer, documentation, Docusaurus", "Redator técnico, documentação", "Redactor técnico, documentación"],
   },
   {
     id: "tutorials",
-    title: "Hands-on AI tutorials",
+    title: "38 hands-on AI tutorials",
     tag: "Writing",
     href: "https://wec.wiline.com/docs/tutorials/",
-    text: "Rafael writes hands-on, self-hosting AI tutorials run from scratch on a real box: building an LLM evaluation harness with Promptfoo against the WEC Inference API (assertions, latency guardrails, JSON-schema checks, model-graded rubrics, a CI gate); deploying the OpenClaw agent via Docker Compose; and self-hosting the Nous Research Hermes agent with SQLite-backed memory that survives a reboot.",
+    links: [
+      { label: "All 38 tutorials", href: "https://wec.wiline.com/docs/tutorials/" },
+    ],
+    text: "Rafael wrote 38 AI tutorials for WiLine Edge Cloud. Topics include LangGraph agents with memory, MCP tools, sandboxes for agent-written code, single sign-on, load testing, and testing and tracing models with Promptfoo, DeepEval and Langfuse. One builds an agent that books appointments and needs a person to approve refunds.",
+    asks: ["Tutorials, guides, agent security, LangGraph, Langfuse", "Tutoriais, guias, segurança de agentes", "Tutoriales, guías, seguridad de agentes"],
+  },
+  {
+    id: "llm-evaluation",
+    title: "LLM evaluation tutorials and results",
+    tag: "Evaluation",
+    href: "https://wec.wiline.com/docs/tutorials/deepeval-regression-testing-wiline-inference/",
+    links: [
+      { label: "DeepEval tutorial", href: "https://wec.wiline.com/docs/tutorials/deepeval-regression-testing-wiline-inference/" },
+      { label: "Promptfoo tutorial", href: "https://wec.wiline.com/docs/tutorials/synthetic-eval-datasets-wiline-inference/" },
+    ],
+    text: "Rafael tests models before changing them. With DeepEval and 16 questions, a newer model did no better and used 5.5 times more completion tokens, so he kept the smaller one. With Promptfoo and 40 generated support tickets that he reviewed, a 3B model got 85% right, while two larger reasoning models got 47.5% and 15%. These results come from tutorials he built and ran at WiLine.",
+    asks: ["LLM evaluation, comparing models, test sets, regression tests", "Avaliação de LLM, comparar modelos, testes de regressão", "Evaluación de LLM, comparar modelos, pruebas de regresión"],
+  },
+  {
+    id: "llm-tracing",
+    title: "Tracing, log masking and LLM gateways",
+    tag: "Observability",
+    href: "https://wec.wiline.com/docs/tutorials/mask-logs-not-responses-langfuse-gateway/",
+    links: [
+      { label: "Langfuse tutorial", href: "https://wec.wiline.com/docs/tutorials/observe-production-langfuse-wiline/" },
+      { label: "Log masking tutorial", href: "https://wec.wiline.com/docs/tutorials/mask-logs-not-responses-langfuse-gateway/" },
+      { label: "Load test tutorial", href: "https://wec.wiline.com/docs/tutorials/load-test-llm-gateway-blocking-callback/" },
+    ],
+    text: "In his WiLine tutorials, Rafael runs Langfuse on his own server to trace each step of an AI app and score answers with an LLM judge. Behind a LiteLLM gateway, he uses Presidio to mask names and emails in the logs while the person still gets the full answer. He also load tested the gateway and found a blocking call that made requests stall or fail.",
+    asks: ["Langfuse, tracing, observability, monitoring, PII masking, LiteLLM gateway, load test", "Monitoramento, rastreamento, mascarar dados pessoais nos logs, gateway", "Monitoreo, trazas, ocultar datos personales en los registros, gateway"],
   },
   {
     id: "ai-news",
-    title: "AI News newsletter",
+    title: "AI News articles",
     tag: "Writing",
     href: "https://wec.wiline.com/docs/news/",
-    text: "Rafael writes AI News, a newsletter of short, high-signal reads on what's changing in AI infrastructure — new tools, releases, and shifts — with a plain take on what each means if you self-host, covering topics like open-weight models (GLM-5.2) and AI gateways (LiteLLM's Rust rewrite).",
+    links: [
+      { label: "All articles", href: "https://wec.wiline.com/docs/news/" },
+    ],
+    text: "Rafael wrote 14 articles for WiLine's AI News blog between June and September 2026. They explain new AI tools and releases and what each one changes for people who run their own AI. One example is Mask Your Logs, Not Your Prompts.",
+    asks: ["Blog, articles, news, content writing", "Blog, textos, notícias de IA", "Blog, noticias, textos de IA"],
   },
   {
     id: "skills",
-    title: "Skills and tech stack",
+    title: "Tools Rafael uses",
     tag: "Skills",
-    text: "Rafael's stack spans NLP and LLM engineering (RAG, LangChain, FAISS, fine-tuning, embeddings, transformers, prompt engineering, Hugging Face, spaCy, PyTorch/TensorFlow), MT evaluation (BLEU, METEOR, BERTScore, COMET, TER, sacreBLEU), back-end (Python, FastAPI, APIs, Docker, GitLab CI), and front-end (React, JavaScript, CSS, Docusaurus, Astro). He both builds and rigorously evaluates systems.",
+    text: "Python, FastAPI, LangChain, LangGraph, MCP, FAISS, LiteLLM, vLLM, LlamaIndex, Milvus, Qdrant, OpenAI, Ollama, PyTorch, Hugging Face, PostgreSQL, RabbitMQ, Docker, Kubernetes, GitLab CI, pytest, React and TypeScript. For checking AI output: DeepEval, Promptfoo and Langfuse, which he used in tutorials.",
+    asks: ["Skills, tech stack, programming languages, tools", "Habilidades, tecnologias, linguagens de programação, ferramentas", "Habilidades, tecnologías, lenguajes de programación"],
   },
   {
-    id: "education",
-    title: "Education",
-    tag: "Education",
-    text: "Rafael is doing a PhD in Computational Linguistics at the University of São Paulo (USP, 2024–present) and holds an MA in Computational Linguistics from USP (2022–2024). His work bridges linguistic theory and scalable engineering.",
-  },
-  {
-    id: "focus",
-    title: "What Rafael can build for you",
-    tag: "Skills",
-    text: "Rafael can build production RAG chatbots and assistants over your documents (LangChain + FAISS + LLMs with custom retrievers and cited answers), evaluation harnesses that measure faithfulness, hallucination, and translation quality, machine-translation and fine-tuning pipelines for low-resource languages, and the front-end and documentation around them. He is open to NLP and AI engineering opportunities.",
-  },
-  {
-    id: "contact",
-    title: "Contact and links",
+    id: "hire",
+    title: "Working with Rafael",
     tag: "Contact",
-    href: "https://github.com/rmaacario",
-    text: "Rafael is based in São Paulo, Brazil and is open to opportunities. You can reach him by email and find his work on GitHub (github.com/rmaacario), LinkedIn, Google Scholar, and the ACL Anthology. Use the Contact section of this site to get in touch.",
+    href: "mailto:rafael.macario@usp.br",
+    links: [
+      { label: "Email Rafael", href: "mailto:rafael.macario@usp.br" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/rafaelmacariofernandes/" },
+    ],
+    text: "Rafael is open to remote work as an AI engineer or technical writer. He can build assistants over company documents, agents that call APIs, and tests that show where an AI gives wrong answers. The best way to reach him is by email at rafael.macario@usp.br. For salary, availability or contract questions, please ask him directly.",
+    asks: ["Hire, contact, email, availability, salary, can he build something for my company?", "Contratar, contato, disponibilidade, salário, ele pode criar algo para minha empresa?", "Contratar, contacto, disponibilidad, salario, ¿puede crear algo para mi empresa?"],
   },
 ];
+
+const articles: Doc[] = library.map(({ kind, slug, title, text }) => {
+  const tutorial = kind === "tutorial";
+  const href = `https://wec.wiline.com/docs/${tutorial ? "tutorials" : "news"}/${slug}/`;
+  return {
+    id: slug,
+    title,
+    text: `${tutorial ? "Tutorial" : "Article"} by Rafael. ${text}`,
+    tag: tutorial ? "Tutorial" : "Article",
+    href,
+    links: [{ label: title, href }],
+    asks: [],
+  };
+});
+
+export const corpus: Doc[] = [...profile, ...articles];

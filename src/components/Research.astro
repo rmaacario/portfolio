@@ -1,38 +1,58 @@
 ---
-import { research, featureBanner } from "../data/content";
+import { research, papers } from "../data/content";
 import Icon from "./Icon.astro";
 const base = import.meta.env.BASE_URL;
-const posterSrc = `${base}${featureBanner.src}`;
+const resolve = (href: string) => (href.startsWith("http") ? href : `${base}${href}`);
 ---
 
 <section class="section research" id="research">
   <div class="container">
     <div class="section-head reveal">
-      <span class="section-num">04</span>
+      <span class="section-num">05</span>
       <h2 class="section-title">Research &amp; publications</h2>
     </div>
 
-    {
-      featureBanner.src && (
-        <div class="banner reveal">
-          <div class="banner-text">
-            <span class="banner-eyebrow mono">{featureBanner.eyebrow}</span>
-            <p class="banner-caption">{featureBanner.caption}</p>
-            <div class="banner-links">
-              <a class="btn btn-primary" href={featureBanner.href} target="_blank" rel="noopener">
-                <Icon name="github" size={17} /> Code & models
-              </a>
-              <a class="btn btn-ghost" href={posterSrc} target="_blank" rel="noopener">
-                <Icon name="book" size={17} /> View poster
-              </a>
+    <div class="talks reveal">
+    <figure class="talk">
+      <img
+        src={`${base}covers/latell-2026-talk.webp`}
+        alt="Rafael speaking into a microphone at LaTeLL 2026"
+        width="1000"
+        height="890"
+        loading="lazy"
+      />
+      <figcaption>Presenting the Nheengatu paper at LaTeLL 2026 in Morocco.</figcaption>
+    </figure>
+    <figure class="talk">
+      <img
+        src={`${base}covers/acl-2026-poster.webp`}
+        alt="Rafael next to the AmericasNLP poster at ACL 2026"
+        width="1000"
+        height="1107"
+        loading="lazy"
+      />
+      <figcaption>Presenting the AmericasNLP poster at ACL 2026 in San Diego.</figcaption>
+    </figure>
+    </div>
+
+    <ol class="papers reveal">
+      {
+        papers.map((p) => (
+          <li class="paper">
+            <span class="paper-venue mono">{p.venue} {p.year}</span>
+            <div>
+              <h3 class="paper-title">{p.title}</h3>
+              <p class="paper-summary">{p.summary}</p>
+              <p class="paper-links">
+                {p.links.map((l) => (
+                  <a href={resolve(l.href)} target="_blank" rel="noopener">{l.label}</a>
+                ))}
+              </p>
             </div>
-          </div>
-          <a class="banner-figure" href={posterSrc} target="_blank" rel="noopener" aria-label="Open full poster">
-            <img src={posterSrc} alt={featureBanner.alt} loading="lazy" />
-          </a>
-        </div>
-      )
-    }
+          </li>
+        ))
+      }
+    </ol>
 
     <div class="research-grid">
       {
@@ -60,59 +80,78 @@ const posterSrc = `${base}${featureBanner.src}`;
 </section>
 
 <style>
-  .banner {
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: clamp(1.5rem, 4vw, 3rem);
-    align-items: center;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: clamp(1.5rem, 3.5vw, 2.5rem);
-    margin-bottom: 1.6rem;
-    box-shadow: var(--shadow);
+  .talks {
+    float: right;
+    width: 270px;
+    margin: 0 0 1.5rem 2.5rem;
   }
-  .banner-eyebrow {
+  .talk {
+    margin: 0 0 1.75rem;
+  }
+  .talk img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+  }
+  .talk figcaption {
+    margin-top: 0.7rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+  .research-grid {
+    clear: both;
+  }
+  .papers {
+    display: flow-root;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2.4rem;
+    border-top: 1px solid var(--border);
+  }
+  .paper {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 1.5rem;
+    padding: 1.6rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .paper-venue {
     font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
+    line-height: 1.6;
     color: var(--accent-text);
   }
-  .banner-caption {
-    font-family: var(--font-display);
-    font-size: clamp(1.2rem, 2.2vw, 1.6rem);
-    line-height: 1.4;
-    margin-top: 0.8rem;
-    letter-spacing: -0.015em;
+  .paper-title {
+    font-size: 1.2rem;
+    line-height: 1.3;
   }
-  .banner-links {
+  .paper-summary {
+    margin-top: 0.6rem;
+    color: var(--text-muted);
+    max-width: 68ch;
+  }
+  .paper-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.7rem;
-    margin-top: 1.6rem;
+    gap: 1.2rem;
+    margin-top: 0.7rem;
+    font-size: 0.9rem;
+    font-weight: 500;
   }
-  .banner-figure {
-    display: block;
-    border-radius: var(--radius-sm);
-    overflow: hidden;
-    border: 1px solid var(--border);
-    background: #fff;
-    transition: transform 0.3s var(--ease);
+  .paper-links a {
+    color: var(--accent-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
-  .banner-figure:hover {
-    transform: translateY(-3px);
-  }
-  .banner-figure img {
-    width: 100%;
-    max-height: 420px;
-    object-fit: contain;
-  }
-  @media (max-width: 760px) {
-    .banner {
-      grid-template-columns: 1fr;
+  @media (max-width: 720px) {
+    .talks {
+      float: none;
+      width: 100%;
+      margin: 0 0 2rem;
     }
-    .banner-figure {
-      order: -1;
+    .paper {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.5rem;
     }
   }
 

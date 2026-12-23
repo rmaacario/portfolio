@@ -140,6 +140,13 @@
   color: var(--text);
   white-space: pre-wrap;
 }
+.cb-text a {
+  color: var(--accent-text);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
 .cb-user .cb-text {
   color: #fff;
 }

@@ -2,14 +2,17 @@
   "name": "rafael-portfolio",
   "type": "module",
   "version": "1.0.0",
-  "description": "Personal portfolio of Rafael Macário Fernandes — NLP Engineer & Computational Linguist",
+  "description": "Personal portfolio of Rafael Macário Fernandes, AI Engineer",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "deploy": "astro build && gh-pages -d dist -t -b gh-pages -r https://github.com/rmaacario/portfolio.git"
+    "deploy": "astro build && gh-pages -d dist -t -b gh-pages -r https://github.com/rmaacario/portfolio.git",
+    "test": "node --test eval/*.test.mjs",
+    "eval": "node eval/run.mjs",
+    "eval:answers": "node eval/answers.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^4.2.1",

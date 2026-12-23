@@ -1,20 +1,16 @@
 ---
 import { site, socials } from "../data/content";
-import Icon from "./Icon.astro";
 import SymbolMark from "./SymbolMark.astro";
+import Icon from "./Icon.astro";
 ---
 
 <section class="section contact" id="contact">
-  <div class="contact-symbol contact-symbol-l"><SymbolMark variant="zigzag" /></div>
-  <div class="contact-symbol contact-symbol-r"><SymbolMark variant="diamond" /></div>
+  <SymbolMark variant="zigzag" side="left" top="30%" />
+  <SymbolMark variant="diamond" side="right" top="30%" />
   <div class="container contact-inner reveal">
-    <p class="eyebrow">Let's talk</p>
-    <h2 class="contact-head">
-      Building something with language &amp; AI?
-    </h2>
+    <h2 class="contact-head">Hiring an AI engineer?</h2>
     <p class="contact-sub">
-      I'm open to collaborations on NLP, LLM evaluation, RAG systems, and
-      low-resource language technology. The fastest way to reach me is email.
+      I'm open to remote work. The fastest way to reach me is email.
     </p>
 
     <a class="btn btn-primary contact-btn" href={`mailto:${site.email}`}>
@@ -42,25 +38,6 @@ import SymbolMark from "./SymbolMark.astro";
     padding-block: clamp(5rem, 11vw, 9rem);
     position: relative;
     overflow: hidden;
-  }
-  .contact-symbol {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    height: clamp(130px, 16vw, 190px);
-    opacity: 0.55;
-    pointer-events: none;
-  }
-  .contact-symbol-l {
-    left: clamp(0.5rem, 4vw, 4rem);
-  }
-  .contact-symbol-r {
-    right: clamp(0.5rem, 4vw, 4rem);
-  }
-  @media (max-width: 820px) {
-    .contact-symbol {
-      display: none;
-    }
   }
   .contact-inner {
     max-width: 640px;

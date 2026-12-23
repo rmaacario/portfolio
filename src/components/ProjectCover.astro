@@ -23,6 +23,12 @@ const base = import.meta.env.BASE_URL;
         <img src={`${base}${s}`} alt={cover.alt} loading="lazy" />
       ))}
     </div>
+  ) : cover.type === "chats" ? (
+    <div class="cover cover-chats">
+      {cover.items.map((c) => (
+        <img src={`${base}${c.src}`} alt={c.alt} loading="lazy" />
+      ))}
+    </div>
   ) : cover.type === "logo" ? (
     <div class="cover cover-logo">
       <img src={`${base}${cover.src}`} alt={cover.alt} loading="lazy" />
@@ -95,6 +101,41 @@ const base = import.meta.env.BASE_URL;
             <circle class="nd hi" cx="366" cy="100" r="9" />
           </g>
         )}
+        {cover.motif === "check" && (
+          <g>
+            {[200, 160, 220, 130].map((w, i) => (
+              <>
+                <rect class={`ln ${i === 2 ? "b" : ""}`} x="70" y={42 + i * 34} width={w} height="10" rx="5" />
+                {i === 2 ? (
+                  <path class="mk no" d={`M322 ${40 + i * 34} l14 14 m0 -14 l-14 14`} />
+                ) : (
+                  <path class="mk" d={`M320 ${47 + i * 34} l6 7 l12 -14`} />
+                )}
+              </>
+            ))}
+          </g>
+        )}
+        {cover.motif === "report" && (
+          <g>
+            {[40, 52, 48, 66, 74, 88].map((h, i) => (
+              <rect class="bar" x={60 + i * 32} y={160 - h} width="20" height={h} rx="3" />
+            ))}
+            <path class="fc" d="M240 70 L272 62 L304 50 L340 40" />
+            <line class="axis" x1="46" y1="160" x2="354" y2="160" />
+          </g>
+        )}
+        {cover.motif === "loop" && (
+          <g>
+            {["break", "fix", "test", "approve"].map((t, i) => (
+              <>
+                <rect class={`chip ${i === 3 ? "hi" : ""}`} x={28 + i * 90} y="72" width="70" height="42" rx="8" />
+                <text class="chip-t" x={63 + i * 90} y="94">{t}</text>
+                {i < 3 && <line class="ar" x1={100 + i * 90} y1="93" x2={116 + i * 90} y2="93" />}
+              </>
+            ))}
+            <path class="lnk back" d="M243 116 v26 h-90 v-24" />
+          </g>
+        )}
         {cover.motif === "bert" && (
           <g>
             {[0, 1, 2].map((i) => (
@@ -163,6 +204,22 @@ const base = import.meta.env.BASE_URL;
   }
   :global(.card:hover) .cover-collage img {
     transform: scale(1.04);
+  }
+  .cover-chats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 260px));
+    justify-content: center;
+    align-items: start;
+    gap: 1.1rem;
+    padding: 1.4rem 1.4rem 0;
+    background: var(--accent-soft);
+  }
+  .cover-chats img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
   }
   .cover-logo {
     background: #fff;
@@ -262,6 +319,27 @@ const base = import.meta.env.BASE_URL;
   }
   .tok-t {
     font-size: 9px;
+  }
+  .mk {
+    fill: none;
+    stroke: var(--teal);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .mk.no {
+    stroke: var(--accent);
+  }
+  .fc {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2.5;
+    stroke-dasharray: 5 5;
+  }
+  .back {
+    fill: none;
+    stroke-width: 1.6;
+    opacity: 0.7;
   }
   .axis {
     stroke: var(--border-strong);
