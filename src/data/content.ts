@@ -171,10 +171,10 @@ export const projects: Project[] = [
     kind: "Open source",
     year: "2026",
     blurb:
-      "Upload the PDF of a health plan and ask about costs, coverage and exclusions. It answers from the document, shows the passages it used and is told to say when the answer isn't there.",
+      "Upload the PDF of a health plan and ask about costs, coverage and exclusions. It answers from the document, highlights the closest sentence in it and is told to say when the answer isn't there.",
     metric: "Tests run without an API key",
     tags: ["FastAPI", "LangChain", "FAISS", "GPT-4o-mini", "pytest"],
-    cover: { type: "motif", motif: "rag" },
+    cover: { type: "image", src: "covers/health-insurance.webp", alt: "The assistant with a sample health plan loaded and suggested questions" },
     links: [
       { label: "GitHub", href: "https://github.com/rmaacario/health-insurance-rag", type: "github" },
     ],
